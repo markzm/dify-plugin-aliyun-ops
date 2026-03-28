@@ -42,8 +42,8 @@ _tool_class = type('Tool', (), {
 _dify_plugin_mock.Tool = _tool_class
 
 # 重新导入以确保 Tool mock 生效
-if 'dify-plugin-aliyun-sls.tools.aliyun-notifications' in sys.modules:
-    del sys.modules['dify-plugin-aliyun-sls.tools.aliyun-notifications']
+if 'dify-plugin-aliyun-ops.tools.aliyun-notifications' in sys.modules:
+    del sys.modules['dify-plugin-aliyun-ops.tools.aliyun-notifications']
 
 # 直接 import 源文件
 import importlib.util, os as _os

@@ -29,7 +29,7 @@ python -m main
 ## 目录结构
 
 ```
-dify-plugin-aliyun-sls/
+dify-plugin-aliyun-ops/
 ├── manifest.yaml                  # 插件元信息
 ├── requirements.txt               # Python 依赖
 ├── main.py                        # 入口
@@ -55,7 +55,7 @@ dify-plugin-aliyun-sls/
 ## 打包发布
 
 ```bash
-dify plugin package ./dify-plugin-aliyun-sls
+dify plugin package ./dify-plugin-aliyun-ops
 ```
 
 生成 `aliyun-sls.difypkg`，上传到 Dify 实例的插件管理页即可安装。

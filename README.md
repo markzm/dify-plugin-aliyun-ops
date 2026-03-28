@@ -133,7 +133,7 @@ python -m main
 ## 打包
 
 ```bash
-dify plugin package ./dify-plugin-aliyun-sls
+dify plugin package ./dify-plugin-aliyun-ops
 ```
 
 生成 `aliyun-sls.difypkg`，可上传到 Dify 实例或 Marketplace。
