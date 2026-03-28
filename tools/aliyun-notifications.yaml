@@ -1,0 +1,57 @@
+identity:
+  name: aliyun-notifications
+  author: lework
+  label:
+    en_US: Aliyun Notifications
+    zh_Hans: 阿里云消息中心
+    pt_BR: Aliyun Notifications
+description:
+  human:
+    en_US: Fetch Aliyun Message Center notifications
+    zh_Hans: 获取阿里云消息中心（站内信）通知列表
+    pt_BR: Fetch Aliyun Message Center notifications
+  llm: 获取阿里云消息中心（站内信）通知列表，支持按日期过滤、按消息类别过滤，以及可选是否拉取消息正文内容
+parameters:
+  - name: date
+    type: string
+    required: false
+    label:
+      en_US: Date
+      zh_Hans: 日期
+      pt_BR: Date
+    human_description:
+      en_US: Target date in YYYY-MM-DD format. Defaults to today in CST (UTC+8).
+      zh_Hans: 目标日期，格式为 YYYY-MM-DD，默认为 CST（UTC+8）当天
+      pt_BR: Target date in YYYY-MM-DD format. Defaults to today in CST (UTC+8).
+    llm_description: 目标日期，格式为 YYYY-MM-DD，默认为 CST（UTC+8）当天
+    form: llm
+  - name: category
+    type: string
+    required: false
+    label:
+      en_US: Category
+      zh_Hans: 消息类别
+      pt_BR: Category
+    human_description:
+      en_US: Filter messages by category name. If not provided, all categories are returned.
+      zh_Hans: 按消息类别名称过滤，如不提供则返回所有类别的消息
+      pt_BR: Filter messages by category name. If not provided, all categories are returned.
+    llm_description: 按消息类别名称过滤，如不提供则返回所有类别的消息
+    form: llm
+  - name: fetch_content
+    type: boolean
+    required: false
+    default: true
+    label:
+      en_US: Fetch Content
+      zh_Hans: 拉取正文
+      pt_BR: Fetch Content
+    human_description:
+      en_US: Whether to fetch the message body content. Defaults to true.
+      zh_Hans: 是否拉取消息正文内容，默认为 true
+      pt_BR: Whether to fetch the message body content. Defaults to true.
+    llm_description: 是否拉取消息正文内容，默认为 true
+    form: llm
+extra:
+  python:
+    source: tools/aliyun-notifications.py

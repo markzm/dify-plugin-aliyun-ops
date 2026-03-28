@@ -1,0 +1,47 @@
+version: 0.0.3
+type: plugin
+author: markzm
+name: aliyun-ops
+label:
+  en_US: Aliyun Ops
+  ja_JP: 阿里云运维工具
+  zh_Hans: 阿里云运维工具
+  pt_BR: Aliyun Ops
+description:
+  en_US: Aliyun ops tools for Dify — query SLS logs, fetch Message Center notifications, and collect CMS alert logs
+  ja_JP: Dify向け阿里云運維ツール — SLSログ照会、メッセージセンター通知取得、CMSアラートログ収集
+  zh_Hans: 阿里云运维工具集：查询 SLS 日志、采集消息中心站内信、采集云监控告警日志
+  pt_BR: Ferramentas Aliyun para Dify — consulta de logs SLS, notificações do Message Center e alertas CMS
+icon: icon.svg
+resource:
+  memory: 268435456
+  permission:
+    model:
+      enabled: true
+      llm: true
+      text_embedding: true
+      rerank: false
+      tts: false
+      speech2text: false
+      moderation: false
+    app:
+      enabled: true
+    storage:
+      enabled: true
+      size: 1048576
+plugins:
+  tools:
+    - provider/aliyun-sls.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: '3.12'
+    entrypoint: main
+created_at: 2025-03-06T10:54:35.6758304+08:00
+privacy: PRIVACY.md
+repo: https://github.com/markzm/dify-plugin-aliyun-ops.git
+verified: false

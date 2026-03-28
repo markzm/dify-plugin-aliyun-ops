@@ -1,0 +1,43 @@
+identity:
+  name: aliyun-alerts
+  author: lework
+  label:
+    en_US: Aliyun CMS Alerts
+    zh_Hans: 阿里云告警采集
+    pt_BR: Aliyun CMS Alerts
+description:
+  human:
+    en_US: Fetch today's Aliyun CMS alert logs
+    zh_Hans: 采集当天阿里云云监控（CMS）告警日志，按规则去重后返回
+    pt_BR: Fetch today's Aliyun CMS alert logs
+  llm: 采集当天阿里云云监控（CMS）告警日志，过滤 OK 状态，按 (rule_name, instance_name, product) 去重，返回结构化告警列表
+parameters:
+  - name: date
+    type: string
+    required: false
+    label:
+      en_US: Date
+      zh_Hans: 日期
+      pt_BR: Date
+    human_description:
+      en_US: Target date in YYYY-MM-DD format. Defaults to today in CST (UTC+8).
+      zh_Hans: 目标日期，格式为 YYYY-MM-DD，默认为 CST（UTC+8）当天
+      pt_BR: Target date in YYYY-MM-DD format. Defaults to today in CST (UTC+8).
+    llm_description: 目标日期，格式为 YYYY-MM-DD，默认为 CST（UTC+8）当天
+    form: llm
+  - name: cms_endpoint
+    type: string
+    required: false
+    label:
+      en_US: CMS Endpoint
+      zh_Hans: CMS 端点
+      pt_BR: CMS Endpoint
+    human_description:
+      en_US: CMS API endpoint, defaults to metrics.cn-hangzhou.aliyuncs.com
+      zh_Hans: 云监控 API 端点，默认为 metrics.cn-hangzhou.aliyuncs.com
+      pt_BR: CMS API endpoint, defaults to metrics.cn-hangzhou.aliyuncs.com
+    llm_description: 云监控 API 端点，默认为 metrics.cn-hangzhou.aliyuncs.com
+    form: llm
+extra:
+  python:
+    source: tools/aliyun-alerts.py
